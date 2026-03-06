@@ -79,7 +79,7 @@ AI分析APIへリクエストを送り、結果をDBに保存します。
 }
 ```
 
-### POST /api/mock-ai
+## POST /api/mock-ai
 
 課題仕様の AI API を模した Mock API。
 • image_path に fail が含まれる場合は failure を返す
