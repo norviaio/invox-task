@@ -19,13 +19,17 @@
 
 # アーキテクチャー
 
-Client  
-↓  
-Laravel API (`/api/analysis`)  
-↓  
-AI API（Mock or external）  
-↓  
-MySQL (`ai_analysis_log`)
+Client
+ ↓
+POST `/api/analysis`
+ ↓
+AnalysisController
+ ↓
+AiAnalysisService
+ ↓
+Mock AI API
+ ↓
+MySQL `ai_analysis_log`
 
 - AI API URL は `.env` の `AI_API_URL` で差し替え可能
 - デフォルトでは Mock API を使用
@@ -97,7 +101,7 @@ AI分析APIへリクエストを送り、結果をDBに保存します。
 
 ### 開発時間
 
-実装時間: 約 X 時間
+実装時間: 約 8 時間
 
 ---
 
@@ -170,6 +174,13 @@ curl -X POST http://127.0.0.1:8000/api/analysis \
 ```
 
 ### Analysis API (failure)
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/analysis \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{}'
+```
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/analysis \
