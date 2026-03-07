@@ -237,10 +237,18 @@ php artisan migrate
 
 ### 開発サーバー起動
 
+本アプリでは **本体API (8000)** と **Mock AI API (8001)** の2つのサーバーを使用します。  
+そのため、以下のコマンドで **それぞれ起動してください。**
+
+#### API Server（本体API）
+
 ```bash
 php artisan serve
+```
 
-Mock API検証用:
+#### Mock AI API
 
+```bash
 php artisan serve --port=8001
 ```
+
