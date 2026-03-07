@@ -19,9 +19,10 @@
 
 # アーキテクチャー
 
+```
 Client
  ↓
-POST `/api/analysis`
+POST /api/analysis
  ↓
 AnalysisController
  ↓
@@ -29,7 +30,8 @@ AiAnalysisService
  ↓
 Mock AI API
  ↓
-MySQL `ai_analysis_log`
+MySQL ai_analysis_log
+```
 
 - AI API URL は `.env` の `AI_API_URL` で差し替え可能
 - デフォルトでは Mock API を使用
