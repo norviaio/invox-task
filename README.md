@@ -1,11 +1,8 @@
 # invox-task (AI Analysis Logger)
 
-指定された画像ファイルのパス（`image_path`）を AI 分析 API に送信し、レスポンスを DB に保存する API を実装しました。  
+指定された画像ファイルのパス（`image_path`）を AI 分析 API に送信し、
+レスポンスを DB に保存する REST API を Laravel で実装しました。  
 実際の AI API は存在しないため、課題仕様に基づいた **Mock API** を同一アプリ内に実装しています。
-
-- 提出形式: GitHub（本リポジトリ）
-- 目安作業時間: 最大16時間
-- 期限: 2週間
 
 ---
 
@@ -17,7 +14,7 @@
 
 ---
 
-# アーキテクチャー
+# Architecture
 
 ```
 Client
@@ -93,13 +90,28 @@ AI分析APIへリクエストを送り、結果をDBに保存します。
 
 ---
 
-## 設計メモ
+## Design
 
 - 外部AI APIは存在しないため、Mock APIを実装
 - 外部API呼び出し処理はService層に分離
 - Controllerはリクエスト処理のみを担当
 - 成功・失敗に関わらずログをDBに保存
 - request_timestamp / response_timestampを記録
+
+### Database
+
+Table: ai_analysis_log
+
+| column | type | description |
+|------|------|-------------|
+| id | bigint | primary key |
+| image_path | string | request image path |
+| class | int | AI classification result |
+| confidence | float | AI confidence score |
+| success | boolean | API result |
+| message | string | API message |
+| request_timestamp | datetime | API request time |
+| response_timestamp | datetime | API response time |
 
 ### 開発時間
 
